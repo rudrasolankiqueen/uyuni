@@ -82,13 +82,15 @@ def assert_expect(calls, *expectations):
     """
     expectations = list(expectations)
     for call in calls:
+        if not expectations:
+            raise AssertionError("More calls than expected")
         expectation = next(iter(expectations))
         # pylint: disable-next=consider-using-f-string
         assert call[0][0] == expectation, "Expected '{}', got '{}'".format(
             expectation, call[0][0]
         )
         expectations.pop(0)
-    assert not expectations
+    assert not expectations, "Fewer calls than expected"
 
 
 def assert_list_args_expect(calls, expectations):
